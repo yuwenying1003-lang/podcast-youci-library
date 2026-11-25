@@ -1,7 +1,7 @@
-import { AudioClient } from './services/audio-client.js';
+import { AudioClient } from './services/audio-client.js?v=mobile-audio-2';
 import { loadCourse } from './services/course-loader.js';
 import { ProgressStore } from './services/progress.js';
-import { TtsService } from './services/tts.js';
+import { TtsService } from './services/tts.js?v=recorded-tts-6';
 import { SpeakingFeedbackClient } from './services/speaking-feedback.js';
 import { validPodcastId } from './services/protocol.js';
 import { AI_API_URL } from './config.js';
@@ -177,7 +177,11 @@ function selectItems() {
 function wordLevel(item) { return item.difficulty || item.level || 'Useful'; }
 
 function collocations(item) {
-  if (Array.isArray(item.collocations) && item.collocations.length) return item.collocations.slice(0, 3).map(value => Array.isArray(value) ? value : [value, '教学搭配']);
+  if (Array.isArray(item.collocations) && item.collocations.length) return item.collocations.slice(0, 3).map(value => {
+    if (Array.isArray(value)) return value;
+    if (value && typeof value === 'object') return [value.text, value.meaning_zh || (value.source_kind === 'original' ? '原文搭配' : '教学搭配')];
+    return [value, '教学搭配'];
+  });
   const fromTip = String(item.tip || '').match(/(?:collocations?|combinations?|partners?|objects?|patterns?):\s*([^.!]+)/i)?.[1];
   if (fromTip) return fromTip.split(/,|\band\b/i).map(value => value.trim()).filter(Boolean).slice(0, 3).map(value => [value, '教学搭配']);
   const example = String(item.example || '');
@@ -224,10 +228,14 @@ function buildWord(item, index) {
   panel.append(node('div', 'rule'), node('div', 'section-label', 'MEMORY TRICK'));
   panel.append(node('p', '', item.memory_trick || item.tip || `Focus on the spelling and sound of “${item.word}”.`));
   const anchor = itemCollocations[0]?.[0] || item.example || item.word;
-  panel.append(node('div', 'section-label', 'MEMORY HOOK'), node('p', '', `${item.word}: ${String(anchor).split(/\s+/).slice(0, 10).join(' ')}`));
-  panel.append(node('div', 'section-label', 'MENTAL IMAGE'), node('p', '', item.mental_image || `想象“${anchor}”的具体画面，并把 ${item.word} 写在画面中央。`));
+  panel.append(node('div', 'section-label', 'MEMORY HOOK'), node('p', '', item.memory_hook || `${item.word}: ${String(anchor).split(/\s+/).slice(0, 10).join(' ')}`));
+  const mentalImage = item.mental_image_zh || item.mental_image;
+  if (mentalImage) panel.append(node('div', 'section-label', 'MENTAL IMAGE'), node('p', '', mentalImage));
   panel.append(node('div', 'section-label', 'MNEMONIC TYPE'), node('p', 'origin', memoryType(item)));
-  panel.append(node('div', 'rule'), node('div', 'section-label', item.example_source === 'verified_transcript' ? 'EXAMPLE · PODCAST ORIGINAL' : 'EXAMPLE · TEACHING SENTENCE'));
+  if (item.source_excerpt) {
+    panel.append(node('div', 'rule'), node('div', 'section-label', `ORIGINAL PODCAST · PAGE ${item.source_page}`), node('p', '', item.source_excerpt));
+  }
+  panel.append(node('div', 'rule'), node('div', 'section-label', ['transcript', 'verified_transcript'].includes(item.example_source) ? 'EXAMPLE · PODCAST ORIGINAL' : 'EXAMPLE · TEACHING SENTENCE'));
   const example = node('div', 'example-row');
   const text = node('p', '', item.example || '');
   if (item.example_cn) text.append(node('span', 'muted', ` · ${item.example_cn}`));
@@ -260,10 +268,13 @@ function buildPhrase(item) {
   row.append(main, actions); wrap.append(row);
   if (item.example) {
     const example = node('div', 'example-row');
-    example.append(node('p', '', item.example), speechButton(item.example, true, `Read expression example: ${item.example}`));
+    const exampleText = node('p', '', item.example);
+    if (item.example_cn) exampleText.append(node('span', 'muted', ` · ${item.example_cn}`));
+    example.append(exampleText, speechButton(item.example, true, `Read expression example: ${item.example}`));
     const original = originalButton(item); if (original) example.append(original);
-    wrap.append(example, node('div', 'origin', item.example_source === 'verified_transcript' ? 'Podcast original' : 'Teaching example'));
+    wrap.append(example, node('div', 'origin', ['transcript', 'verified_transcript'].includes(item.example_source) ? 'Podcast original' : 'Teaching example'));
   }
+  if (item.source_excerpt && !['transcript', 'verified_transcript'].includes(item.example_source)) wrap.append(node('div', 'origin', `Original Podcast · Page ${item.source_page}: ${item.source_excerpt}`));
   return wrap;
 }
 
@@ -317,6 +328,10 @@ function renderChunks() {
   const name = node('div', 'entry-main'); name.append(node('div', 'entry-title', item.text), node('div', 'entry-desc', item.cn || ''));
   const actions = node('div', 'entry-actions'); actions.append(speechButton(item.text, false, `Pronounce chunk: ${item.text}`), bookmarkButton('chunks', item));
   head.append(name, actions); detail.append(head);
+  if (item.source_excerpt) {
+    detail.append(node('div', 'section-label', `ORIGINAL PODCAST · PAGE ${item.source_page}`));
+    detail.append(node('p', '', item.source_excerpt));
+  }
   if (item.example) {
     detail.append(node('div', 'section-label', 'MODEL EXAMPLE'));
     const example = node('div', 'example-row'); example.append(node('p', '', item.example), speechButton(item.example, true, 'Read model example')); detail.append(example);
@@ -441,6 +456,32 @@ async function start(refresh = false) {
   try {
     course = await loadCourse(podcastId, controller.signal, refresh);
     if (!course) { courseStatus('No course exists for this podcast yet.', 'empty', true); return; }
+    tts.setRecordings(null);
+    if (course.meta.speechManifest) {
+      const response = await fetch(course.meta.speechManifest, { cache:'no-store', signal:controller.signal });
+      if (!response.ok) throw new Error('课程发音文件加载失败，请刷新重试。');
+      tts.setRecordings(await response.json());
+    }
+    audio?.setSource(course.meta.audioUrl);
+    if (audio?.player) {
+      document.getElementById('nativePodcastAudio')?.remove();
+      const player = audio.player;
+      player.id = 'nativePodcastAudio';
+      player.controls = true;
+      player.setAttribute('aria-label', '原播客音频播放器');
+      player.style.cssText = 'display:block;width:100%;margin:12px 0;min-height:54px';
+      $('audioStatus').closest('.player-toolbar').before(player);
+      const status = text => { $('audioStatus').textContent = text; };
+      player.addEventListener('playing', () => status('正在播放原播客'));
+      player.addEventListener('waiting', () => status('音频缓冲中，请稍候…'));
+      player.addEventListener('error', () => status(`音频加载失败（${player.error?.code || '未知'}），请尝试下方原音频链接。`));
+      document.getElementById('podcastAudioLink')?.remove();
+      const link = document.createElement('a');
+      link.id = 'podcastAudioLink'; link.href = player.src;
+      link.textContent = '直接打开原音频'; link.target = '_blank'; link.rel = 'noopener';
+      player.after(link);
+      status('点击上方播放器的 ▶ 收听原播客');
+    }
     unit = Math.min(Number.isInteger(progress.unit) ? progress.unit : 0, Math.max(0, course.units.length - 1));
     tab = ['words','phrases','chunks'].includes(progress.ui?.tab) ? progress.ui.tab : 'words'; difficulty = progress.ui?.difficulty || 'All';
     courseStatus(`✓ ${course.units.length} semantic units loaded`);

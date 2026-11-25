@@ -1,0 +1,1448 @@
+{
+  "meta": {
+    "episodeId": "c5e3162fc2ace45b5f5e6953cba2f642",
+    "title": "Nvidia Reinstates Jensen Huang",
+    "sourceUrl": "https://app.listenleap.com/read?id=c5e3162fc2ace45b5f5e6953cba2f642",
+    "revision": "2026-11-25",
+    "verified": "Based on the user-supplied five-page PDF and public ListenLeap ASR. News assertions are attributed to the supplied material, not independently fact-checked. ASR contains inconsistent proper names. Unit bounds are rounded ASR topic boundaries, not verified sentence clips. Examples are adapted; no human audio verification.",
+    "duration_ms": 384927,
+    "audioUrl": "https://static.listenleap.com/uploadPath/upload/2026/11/24/447597bb-9ef8-45e3-92ab-8d50a2365d70.mp3",
+    "speechManifest": "../audio/c5e3162fc2ace45b5f5e6953cba2f642/manifest.json"
+  },
+  "units": [
+    {
+      "start": "00:00",
+      "end": "01:48",
+      "title": "A leadership reversal",
+      "preview": "The report describes a leadership reversal, security concerns and a market reaction.",
+      "recap_en": "The report describes a leadership reversal, security concerns and a market reaction.",
+      "recap_zh": "报道讲述一次管理层决定的逆转及市场反应；注意区分指控、公司表态和报道中的数字。",
+      "question": "Which phrases separate allegations from the board’s stated position?",
+      "listening_clues": [
+        "reinstated",
+        "following reports",
+        "on track"
+      ],
+      "transcript_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "start": "01:48",
+      "end": "03:00",
+      "title": "Storms and travel windows",
+      "preview": "The forecast moves from coastal flooding to a short travel window before wind and rain.",
+      "recap_en": "The forecast moves from coastal flooding to a short travel window before wind and rain.",
+      "recap_zh": "预报先谈西海岸高潮位，再转向东海岸风雨；留意出行机会窗口。",
+      "question": "How do the risks differ between the two coasts?",
+      "listening_clues": [
+        "West Coast",
+        "east coast",
+        "brief window"
+      ],
+      "transcript_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "start": "03:00",
+      "end": "03:44",
+      "title": "Conflict and diplomatic choices",
+      "preview": "The segment contrasts military action with diplomacy and reported shipping attacks.",
+      "recap_en": "The segment contrasts military action with diplomacy and reported shipping attacks.",
+      "recap_zh": "报道对比军事行动与外交解决，并用 despite 引出表态与数据的反差。",
+      "question": "What two approaches are contrasted?",
+      "listening_clues": [
+        "considering",
+        "whether",
+        "despite"
+      ],
+      "transcript_pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "start": "03:44",
+      "end": "04:49",
+      "title": "Why climate talks stalled",
+      "preview": "The report attributes stalled talks to disagreements over aid and fossil-fuel language.",
+      "recap_en": "The report attributes stalled talks to disagreements over aid and fossil-fuel language.",
+      "recap_zh": "气候谈判围绕援助与化石燃料措辞产生分歧，练习解释谈判失败的原因。",
+      "question": "What are the two sticking points?",
+      "listening_clues": [
+        "because of",
+        "sticking points",
+        "will not endorse"
+      ],
+      "transcript_pages": [
+        3,
+        4
+      ]
+    },
+    {
+      "start": "04:49",
+      "end": "06:25",
+      "title": "An evacuation and the closing promotion",
+      "preview": "An arena evacuation report is followed by a sign-off and a podcast promotion.",
+      "recap_en": "An arena evacuation report is followed by a sign-off and a podcast promotion.",
+      "recap_zh": "报道讲述场馆疏散、救治及调查，最后转入节目推广；区分已报告的信息与尚未确定的原因。",
+      "question": "What remains unknown about the incident, and where does the promotion begin?",
+      "listening_clues": [
+        "unknown substance",
+        "police say",
+        "check us out"
+      ],
+      "transcript_pages": [
+        4,
+        5
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "word": "reinstated",
+      "unit": 0,
+      "time": "00:10",
+      "cn": "恢复职位",
+      "definition": "returned someone to a former position",
+      "example": "The committee reinstated the coach.",
+      "tip": "reinstate someone as + 职位；词形还原为 reinstate。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-2",
+      "source_excerpt": "Nvidia's board reinstated him as chief executive, president and member of the board.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "一位教练离开替补席后，又被请回原来的座位；工作人员把他的名牌重新放回椅背。重点是恢复原来的职位，而不是第一次上任。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "reversal",
+      "unit": 0,
+      "time": "00:18",
+      "cn": "逆转",
+      "definition": "a change to the opposite decision or direction",
+      "example": "The announcement marked a sudden reversal.",
+      "tip": "常搭配 a reversal of policy，强调方向相反。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-4",
+      "source_excerpt": "The stunning reversal comes nearly two weeks after the company's board accepted Huan's resignation.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "一辆沿箭头向前开的车突然掉头，驶向相反方向。把决定的逆转看成路线上的掉头。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "resignation",
+      "unit": 0,
+      "time": "00:18",
+      "cn": "辞职",
+      "definition": "the act of formally leaving a job",
+      "example": "Her resignation surprised the team.",
+      "tip": "submit 或 accept a resignation；区别于解雇。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-4",
+      "source_excerpt": "The stunning reversal comes nearly two weeks after the company's board accepted Huan's resignation.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "员工把写好的辞职信放在经理桌上，随后主动交回工牌。画面强调本人提出离职。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "subordinate",
+      "unit": 0,
+      "time": "00:24",
+      "cn": "下属",
+      "definition": "a person working under someone’s authority",
+      "example": "A manager should listen to each subordinate.",
+      "tip": "可作名词，也可说 subordinate to 表示隶属关系。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-5",
+      "source_excerpt": "Following reports of multiple extramarital affairs, including one with a woman who U.S. officials feared could be working with Chinese intelligence and another with a direct subordinate.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "组织架构图上，经理的方框下面连着几个员工方框；一位员工沿着连线向经理汇报。上下位置表示汇报关系，不代表人的价值。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "recruit",
+      "unit": 0,
+      "time": "00:57",
+      "cn": "招募",
+      "definition": "persuade someone to join an organization",
+      "example": "The lab hopes to recruit two engineers.",
+      "tip": "recruit someone for a role，名词 recruitment。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-9",
+      "source_excerpt": "And he told CNBC that he feared China would recruit Juan.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "招聘人员在实验室门口迎接两位新工程师，把写着职位名称的工牌交给他们。记住把新人招进团队的动作。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "portfolio",
+      "unit": 0,
+      "time": "01:19",
+      "cn": "投资组合",
+      "definition": "the collection of investments someone owns",
+      "example": "Her portfolio includes several funds.",
+      "tip": "金融语境指多项投资，不是作品集。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-15",
+      "source_excerpt": "A recent CNBC analysis shows Trump's portfolio has millions invested in Nvidia stock.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "一个投资文件夹分成几个透明袋，分别装着股票、债券和基金的卡片。整个文件夹是投资组合，单张卡片只是一项投资。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "soaring",
+      "unit": 0,
+      "time": "01:25",
+      "cn": "飙升的",
+      "definition": "rising very quickly",
+      "example": "Demand is soaring this month.",
+      "tip": "soar 强调快速上涨；物价、需求和股价都可作主语。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-16",
+      "source_excerpt": "Juan's return sent the AI chipmaker's shares soaring more than 30% in pre-market trading today, after a tech stock sell-off last week.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "一张价格走势图上的线像火箭一样陡直上冲，旁边的数字快速跳高。把迅速上涨与缓慢爬升区分开。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "testify",
+      "unit": 0,
+      "time": "01:40",
+      "cn": "作证",
+      "definition": "give evidence in a formal hearing",
+      "example": "The witness agreed to testify.",
+      "tip": "testify at a hearing；testify about an event。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-18",
+      "source_excerpt": "Now all eyes turn to Capitol Hill, where Juan is scheduled to testify at a House hearing on December 1st.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "证人坐在听证席前，对着麦克风回答问题，记录员把陈述逐句记下。重点是正式提供证言。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "forecast",
+      "unit": 1,
+      "time": "01:54",
+      "cn": "预报",
+      "definition": "a prediction of future weather",
+      "example": "The forecast suggests heavy rain.",
+      "tip": "a weather forecast；也可作动词 forecast rain。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-20",
+      "source_excerpt": "CNN's Derek Van Dam has the forecast.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "天气预报员指着明天的地图，把雨云图标放到城市上方；窗外今天仍是晴天。画面突出对未来的预测。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "tides",
+      "unit": 1,
+      "time": "02:00",
+      "cn": "潮汐",
+      "definition": "regular rises and falls in sea level",
+      "example": "High tides may cover the path.",
+      "tip": "high tide 与 low tide 成对记忆。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-23",
+      "source_excerpt": "If I'm out, let's start on the West Coast where we have the combination of an approaching storm system and unusually high tides that could flood some",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "同一根码头木桩上有两道水痕：早晨海水淹到上面，退潮后露出下面的贝壳。记住海水周期性的涨落。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "infrastructure",
+      "unit": 1,
+      "time": "02:21",
+      "cn": "基础设施",
+      "definition": "basic systems such as roads and power supplies",
+      "example": "The town needs better infrastructure.",
+      "tip": "通常不可数，不说 an infrastructure 来泛指基础设施。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-26",
+      "source_excerpt": "So authorities there are bracing for potential impacts to local roads and the infrastructure.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "把小镇想成一张剖面图：地面有道路和桥，地下有水管，空中有电线。这些支撑日常生活的系统共同构成基础设施。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "corridor",
+      "unit": 1,
+      "time": "02:37",
+      "cn": "沿线地带",
+      "definition": "a strip of land along a major route",
+      "example": "Heavy rain is moving along the rail corridor.",
+      "tip": "此处不是室内走廊，而是交通干线沿线。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-29",
+      "source_excerpt": "The storm travels north along the I-95 corridor.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "地图上一条高速公路穿过几个城市，道路两侧形成一条狭长地带。把室内走廊的长条形状迁移到交通沿线。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "gust",
+      "unit": 1,
+      "time": "02:54",
+      "cn": "阵风猛吹",
+      "definition": "blow strongly in short bursts",
+      "example": "Winds could gust overnight.",
+      "tip": "gust 作动词；a gust of wind 是一阵风。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-32",
+      "source_excerpt": "Of course, winds are a big factor that could gust over 35 mph.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "夜里窗帘原本垂着，突然被一阵猛风鼓起，窗框砰地一响，随后又安静下来。记住短促的一阵，而不是整夜持续的大风。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "resuming",
+      "unit": 2,
+      "time": "03:00",
+      "cn": "恢复进行",
+      "definition": "starting again after a pause",
+      "example": "We are resuming classes on Monday.",
+      "tip": "resume + 名词或动名词，不接 to do。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-33",
+      "source_excerpt": "President Trump told Fox News he's considering resuming strikes on Iran next year if it can't reach a deal with the U.S. to end the war.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "视频暂停后，画面停在半句话；你按下播放键，人物从刚才的位置接着说。核心是中断后继续，不是从头重来。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "blockade",
+      "unit": 2,
+      "time": "03:08",
+      "cn": "封锁",
+      "definition": "an operation preventing movement into or out of an area",
+      "example": "The blockade disrupted deliveries.",
+      "tip": "naval blockade 指海上封锁。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-34",
+      "source_excerpt": "He also said Iranian ships would be sunk if they tried to pass the U.S. naval blockade in the Strait of Hormuz.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "海港入口排着一列船，像一道栅栏挡住航道，货船只能停在外面等待。突出封住进出通道。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "diplomatic",
+      "unit": 2,
+      "time": "03:14",
+      "cn": "外交的",
+      "definition": "involving negotiation between governments",
+      "example": "They are seeking a diplomatic solution.",
+      "tip": "diplomatic resolution 与 military operation 构成对比。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-35",
+      "source_excerpt": "Trump has repeatedly gone back and forth on whether to launch a full-scale military operation against Iran or pursue a diplomatic resolution.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "两国代表坐在谈判桌两侧，把不同方案推到桌子中央，用讨论处理分歧。把外交方式与动武区分开。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "maritime",
+      "unit": 2,
+      "time": "03:23",
+      "cn": "海事的",
+      "definition": "connected with ships and the sea",
+      "example": "Maritime trade supports the port.",
+      "tip": "常与 trade、security、law 搭配。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-36",
+      "source_excerpt": "Despite the president claiming this month that the conflict is, quote, not really a war, maritime data shows reported Iranian attacks on shipping in and around the Strait are at the highest level since the Iran war began.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "从港口望出去，货轮驶入海面，航标和航线图都围绕船舶活动展开。用海上航运这个场景联结海事相关含义。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "summit",
+      "unit": 3,
+      "time": "03:44",
+      "cn": "峰会",
+      "definition": "a meeting of senior leaders",
+      "example": "The summit ended without an agreement.",
+      "tip": "政治新闻中不是山顶；a climate summit。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-38",
+      "source_excerpt": "After more than two weeks of tense talks, a global climate summit in Turkey broke down Sunday because countries couldn't agree on future use of fossil fuels.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "会议桌上摆着各国名牌，领导人围桌讨论，身后屏幕写着气候议题。这里的高层会面对应峰会，不是登山。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "aid",
+      "unit": 3,
+      "time": "04:07",
+      "cn": "援助",
+      "definition": "money or resources provided to help others",
+      "example": "The charity delivered emergency aid.",
+      "tip": "此义通常不可数；provide aid to someone。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-41",
+      "source_excerpt": "More than 190 countries couldn't agree to pass the so-called Antalya Pact because of two main sticking points, boosting aid for nations hit hard by climate disasters and adding language stating that the world must move away from fossil fuels.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "受灾社区门口，一箱箱饮水、食品和毛毯从救援车上传下来，送到需要帮助的人手中。援助可以是物资，不只是现金。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "negotiations",
+      "unit": 3,
+      "time": "04:26",
+      "cn": "谈判",
+      "definition": "discussions intended to reach agreement",
+      "example": "Negotiations continued through the night.",
+      "tip": "enter negotiations；negotiate with someone。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-43",
+      "source_excerpt": "Ireland's climate minister, who's helping lead negotiations for the European Union, explains why he rejected the agreement, along with others.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "桌子两侧的人反复交换修改过的合同，用笔圈出价格，再讨论交付日期。来回商量以达成协议，就是谈判。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "endorse",
+      "unit": 3,
+      "time": "04:34",
+      "cn": "支持；认可",
+      "definition": "formally express support for a proposal",
+      "example": "The board refused to endorse the plan.",
+      "tip": "比 like 更正式，常用于提案或候选人。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-44",
+      "source_excerpt": "We will not endorse a covered decision or an Italia pact that does not even mention fossil fuels, which is the key driver of climate change.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "委员会成员读完提案，公开举起支持牌，并在批准栏签名。画面强调正式表态支持，而不是私下觉得不错。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "evacuated",
+      "unit": 4,
+      "time": "04:58",
+      "cn": "被疏散",
+      "definition": "moved away from a dangerous place",
+      "example": "Visitors were evacuated from the building.",
+      "tip": "evacuate people from a place；被动式常见。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-48",
+      "source_excerpt": "Thousands of people were evacuated after an unknown substance was released during a concert starring American rapper Don Toliver in Manchester, England last night.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "警报响起，工作人员引导人群沿出口标志离开大厅，在楼外安全区域集合。方向是从危险地点撤到安全处。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "substance",
+      "unit": 4,
+      "time": "04:58",
+      "cn": "物质",
+      "definition": "a material whose exact nature may be unspecified",
+      "example": "Staff found an unknown substance.",
+      "tip": "unknown substance 不等于已确认有毒。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-48",
+      "source_excerpt": "Thousands of people were evacuated after an unknown substance was released during a concert starring American rapper Don Toliver in Manchester, England last night.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "实验台上放着一个没有成分标签的小瓶，里面装着不明粉末；旁边留着待检测的空白记录。只知道是一种物质，尚不知道是什么。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "plumes",
+      "unit": 4,
+      "time": "05:07",
+      "cn": "缕缕升起的烟柱",
+      "definition": "large rising columns of smoke or similar material",
+      "example": "Plumes of steam rose above the roof.",
+      "tip": "a plume of smoke，关注向上扩散的形状。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-49",
+      "source_excerpt": "Video verified by CNN shows plumes of smoke filling the arena with more than 12,000 people inside.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "屋顶上方冒出几股蒸汽，底部细，往上逐渐蓬松散开，像竖起的羽毛。记住向上升起并扩散的烟柱形状。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "paramedics",
+      "unit": 4,
+      "time": "05:25",
+      "cn": "急救人员",
+      "definition": "professionals trained to provide emergency medical care",
+      "example": "Paramedics arrived within minutes.",
+      "tip": "区别于泛指的 doctors，强调现场急救。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-51",
+      "source_excerpt": "Local paramedics say more than 50 people were treated for breathing and eye problems so far since last night, and one person went to the hospital.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "救护车停下，两位急救人员拎着急救包赶到现场，一人检查伤者呼吸，另一人准备担架。突出到场提供紧急救护的角色。",
+      "mnemonic_type": "visual association / context"
+    },
+    {
+      "word": "venue",
+      "unit": 4,
+      "time": "05:36",
+      "cn": "活动场所",
+      "definition": "the place where an event is held",
+      "example": "The venue has two entrances.",
+      "tip": "a concert venue；不要与 event 本身混淆。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-53",
+      "source_excerpt": "The venue didn't respond to CNN's questions about security, but a spokesperson says the venue is working closely with police on the investigation.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false,
+      "mental_image_zh": "地图上的定位针落在音乐厅，门口写着今晚演出的名称。音乐厅是活动场所，演出本身是活动。",
+      "mnemonic_type": "visual association / context"
+    }
+  ],
+  "expressions": [
+    {
+      "text": "honored to",
+      "unit": 0,
+      "time": "00:15",
+      "cn": "很荣幸能够",
+      "definition": "pleased and proud to have an opportunity",
+      "example": "I am honored to join this team.",
+      "tip": "be honored to + 动词原形，适合正式致谢。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-3",
+      "source_excerpt": "Huan says he's honored to return to the company.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "poses no national security risk",
+      "unit": 0,
+      "time": "00:34",
+      "cn": "不构成国家安全风险",
+      "definition": "does not present a threat to national security",
+      "example": "The review found that the tool poses no security risk.",
+      "tip": "pose a risk to + 对象；可迁移为 pose no health risk。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-6",
+      "source_excerpt": "The company's board said it received input from, quote, senior levels of the U.S. government on its decisions and is, quote, confident that Huan poses no national security risk.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "make a deal",
+      "unit": 0,
+      "time": "01:06",
+      "cn": "达成交易",
+      "definition": "reach an agreement through negotiation",
+      "example": "We made a deal to share the costs.",
+      "tip": "make a deal with someone；不是 make a decision。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-11",
+      "source_excerpt": "And I said to a few people, you know, I know what President Xi is thinking, because I would be thinking, like, why don't we make a deal with Jensen?",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "bother with",
+      "unit": 0,
+      "time": "01:14",
+      "cn": "费心处理",
+      "definition": "spend effort dealing with something",
+      "example": "You do not need to bother with the paperwork.",
+      "tip": "bother with + 名词；常见于否定句。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-12",
+      "source_excerpt": "We don't have to bother with all this stuff.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "pre-market trading",
+      "unit": 0,
+      "time": "01:25",
+      "cn": "盘前交易",
+      "definition": "buying and selling before regular market hours",
+      "example": "Prices rose during pre-market trading.",
+      "tip": "pre- 表示在前；不是预测市场。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-16",
+      "source_excerpt": "Juan's return sent the AI chipmaker's shares soaring more than 30% in pre-market trading today, after a tech stock sell-off last week.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "on track to",
+      "unit": 0,
+      "time": "01:33",
+      "cn": "有望按进度实现",
+      "definition": "progressing toward an expected result",
+      "example": "We are on track to finish by Friday.",
+      "tip": "后接动词；表达预期，不保证结果。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-17",
+      "source_excerpt": "And it's on track to add a record $1 trillion in market value, the biggest single-day stock jump in history.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "is scheduled to",
+      "unit": 0,
+      "time": "01:40",
+      "cn": "计划将要",
+      "definition": "is arranged to happen at a specified time",
+      "example": "The train is scheduled to arrive at noon.",
+      "tip": "schedule 的被动式，后接动词原形。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-18",
+      "source_excerpt": "Now all eyes turn to Capitol Hill, where Juan is scheduled to testify at a House hearing on December 1st.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "up against",
+      "unit": 1,
+      "time": "01:56",
+      "cn": "面临难题",
+      "definition": "facing a difficult obstacle or opponent",
+      "example": "We are up against a tight deadline.",
+      "tip": "be up against 强调困难而非普通面对。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-21",
+      "source_excerpt": "Derek, what are travelers up against?",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "bracing for",
+      "unit": 1,
+      "time": "02:21",
+      "cn": "为困难做准备",
+      "definition": "preparing for something difficult or unpleasant",
+      "example": "We are bracing for a busy weekend.",
+      "tip": "brace for + 名词，常接 storm 或 impact。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-26",
+      "source_excerpt": "So authorities there are bracing for potential impacts to local roads and the infrastructure.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "a brief window",
+      "unit": 1,
+      "time": "02:41",
+      "cn": "短暂的机会窗口",
+      "definition": "a short period when something is possible",
+      "example": "We have a brief window to book cheaper tickets.",
+      "tip": "window 可指时间机会，不一定是窗户。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-30",
+      "source_excerpt": "We've got a brief window in time Thursday morning to get to family and friends house if you're in Philadelphia, New York or Boston before the rain and the wind sets in.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "sets in",
+      "unit": 1,
+      "time": "02:41",
+      "cn": "开始并持续",
+      "definition": "begins and becomes established",
+      "example": "Let us leave before the cold sets in.",
+      "tip": "常用于天气、疲劳、恐慌，不接宾语。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-30",
+      "source_excerpt": "We've got a brief window in time Thursday morning to get to family and friends house if you're in Philadelphia, New York or Boston before the rain and the wind sets in.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "reach a deal",
+      "unit": 2,
+      "time": "03:00",
+      "cn": "达成协议",
+      "definition": "arrive at an agreement after discussion",
+      "example": "The two teams finally reached a deal.",
+      "tip": "reach 后直接接 a deal，不加 to。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-33",
+      "source_excerpt": "President Trump told Fox News he's considering resuming strikes on Iran next year if it can't reach a deal with the U.S. to end the war.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "gone back and forth",
+      "unit": 2,
+      "time": "03:14",
+      "cn": "反复摇摆",
+      "definition": "changed repeatedly between alternatives",
+      "example": "I have gone back and forth on which course to take.",
+      "tip": "go back and forth on + 议题。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-35",
+      "source_excerpt": "Trump has repeatedly gone back and forth on whether to launch a full-scale military operation against Iran or pursue a diplomatic resolution.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "full-scale military operation",
+      "unit": 2,
+      "time": "03:14",
+      "cn": "全面军事行动",
+      "definition": "a military action using extensive resources",
+      "example": "The report contrasted talks with a full-scale military operation.",
+      "tip": "full-scale 表示全面展开，区别于 limited。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-35",
+      "source_excerpt": "Trump has repeatedly gone back and forth on whether to launch a full-scale military operation against Iran or pursue a diplomatic resolution.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "pursue a diplomatic resolution",
+      "unit": 2,
+      "time": "03:14",
+      "cn": "寻求外交解决",
+      "definition": "try to resolve a dispute through diplomacy",
+      "example": "The statement called on both sides to pursue a diplomatic resolution.",
+      "tip": "pursue 表示努力争取，不代表已经实现。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-35",
+      "source_excerpt": "Trump has repeatedly gone back and forth on whether to launch a full-scale military operation against Iran or pursue a diplomatic resolution.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "broke down",
+      "unit": 3,
+      "time": "03:44",
+      "cn": "破裂",
+      "definition": "failed to continue successfully",
+      "example": "The talks broke down over costs.",
+      "tip": "谈判作主语时不是机器损坏；原形 break down。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-38",
+      "source_excerpt": "After more than two weeks of tense talks, a global climate summit in Turkey broke down Sunday because countries couldn't agree on future use of fossil fuels.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "on record",
+      "unit": 3,
+      "time": "03:53",
+      "cn": "有记录以来",
+      "definition": "among all officially recorded cases",
+      "example": "It was the hottest day on record.",
+      "tip": "常接最高级：the longest ... on record。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-39",
+      "source_excerpt": "The annual COP 31 climate conference stretched deep into overtime over the weekend, making it the longest summit on record but also the first major breakdown since 2009.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "pulled out",
+      "unit": 3,
+      "time": "04:03",
+      "cn": "退出",
+      "definition": "withdrew from participation",
+      "example": "One sponsor pulled out of the event.",
+      "tip": "pull out of + 活动或协议。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-40",
+      "source_excerpt": "The US wasn't part of the talks, having pulled out under President Trump.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "sticking points",
+      "unit": 3,
+      "time": "04:07",
+      "cn": "争议焦点",
+      "definition": "issues preventing agreement",
+      "example": "Payment terms remain the main sticking points.",
+      "tip": "让谈判卡住的点；单数 a sticking point。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-41",
+      "source_excerpt": "More than 190 countries couldn't agree to pass the so-called Antalya Pact because of two main sticking points, boosting aid for nations hit hard by climate disasters and adding language stating that the world must move away from fossil fuels.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "move away from",
+      "unit": 3,
+      "time": "04:07",
+      "cn": "逐步摆脱",
+      "definition": "reduce reliance on a previous approach or resource",
+      "example": "We want to move away from paper forms.",
+      "tip": "不仅指物理移动，也指改变习惯。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-41",
+      "source_excerpt": "More than 190 countries couldn't agree to pass the so-called Antalya Pact because of two main sticking points, boosting aid for nations hit hard by climate disasters and adding language stating that the world must move away from fossil fuels.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "make your way to",
+      "unit": 4,
+      "time": "04:52",
+      "cn": "前往",
+      "definition": "move toward a destination",
+      "example": "Please make your way to reception.",
+      "tip": "礼貌引导路线；to 后接地点。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-47",
+      "source_excerpt": "In your own time, please make your way to the nearest exit.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "rattled nerves",
+      "unit": 4,
+      "time": "05:14",
+      "cn": "使人紧张不安",
+      "definition": "made people feel frightened or unsettled",
+      "example": "The sudden alarm rattled nerves.",
+      "tip": "rattle someone’s nerves，强调受到惊吓。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-50",
+      "source_excerpt": "It triggered a major incident response and rattled nerves in the English city that was the scene of a suicide terror bombing in 2017 that killed 22 people at an Ariana Grande concert.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "treated for",
+      "unit": 4,
+      "time": "05:25",
+      "cn": "因某症状接受治疗",
+      "definition": "given medical care for a condition",
+      "example": "Several runners were treated for dehydration.",
+      "tip": "be treated for + 病症；不是 treat as。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-51",
+      "source_excerpt": "Local paramedics say more than 50 people were treated for breathing and eye problems so far since last night, and one person went to the hospital.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "working closely with",
+      "unit": 4,
+      "time": "05:36",
+      "cn": "与……密切合作",
+      "definition": "cooperating actively and regularly with someone",
+      "example": "We are working closely with the design team.",
+      "tip": "closely 是副词，修饰合作方式。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-53",
+      "source_excerpt": "The venue didn't respond to CNN's questions about security, but a spokesperson says the venue is working closely with police on the investigation.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    },
+    {
+      "text": "check us out",
+      "unit": 4,
+      "time": "06:18",
+      "cn": "来了解我们",
+      "definition": "look at what we offer",
+      "example": "Check us out online for more lessons.",
+      "tip": "推广口吻；代词 us 放在 check 与 out 中间。",
+      "difficulty": "Useful",
+      "example_source": "adapted",
+      "source_segment": "asr-65",
+      "source_excerpt": "Check us out on Apple, Amazon Music, wherever you get your podcasts.",
+      "source_kind": "original",
+      "source_verification": "Matched to supplied PDF and public ASR; audio not independently checked",
+      "transcript_verified": false
+    }
+  ],
+  "patterns": [
+    [
+      {
+        "text": "We are on track to ...",
+        "cn": "我们有望按进度……",
+        "example": "We are on track to finish tidying by Friday.",
+        "example_source": "adapted",
+        "prompt": "Describe progress toward a goal.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "你和家人计划周末前完成整理，告诉家人目前进度正常。",
+            "goal_en": "Describe progress toward a goal.",
+            "keywords": [
+              "finish",
+              "Friday"
+            ],
+            "starter": "We are on track to",
+            "reference_answer": "We are on track to finish tidying by Friday."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "你和朋友正在为旅行存钱，告诉对方预计夏天能存够。",
+            "goal_en": "Describe progress toward a goal.",
+            "keywords": [
+              "save",
+              "summer"
+            ],
+            "starter": "We are on track to",
+            "reference_answer": "We are on track to save enough for our trip by summer."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "项目按计划推进，向经理汇报本周可以发布。",
+            "goal_en": "Describe progress toward a goal.",
+            "keywords": [
+              "launch",
+              "week"
+            ],
+            "starter": "We are on track to",
+            "reference_answer": "We are on track to launch this week."
+          }
+        ]
+      },
+      {
+        "text": "I am honored to ...",
+        "cn": "我很荣幸能够……",
+        "example": "I am honored to lead our reading group.",
+        "example_source": "adapted",
+        "prompt": "Express appreciation for an opportunity.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "社区请你带领读书小组，你礼貌表达感谢。",
+            "goal_en": "Express appreciation for an opportunity.",
+            "keywords": [
+              "lead",
+              "group"
+            ],
+            "starter": "I am honored to",
+            "reference_answer": "I am honored to lead our reading group."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "朋友邀请你在婚礼发言，你表达受邀的荣幸。",
+            "goal_en": "Express appreciation for an opportunity.",
+            "keywords": [
+              "speak",
+              "wedding"
+            ],
+            "starter": "I am honored to",
+            "reference_answer": "I am honored to speak at your wedding."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "你获选代表团队出席会议，向同事表达感谢。",
+            "goal_en": "Express appreciation for an opportunity.",
+            "keywords": [
+              "represent",
+              "team"
+            ],
+            "starter": "I am honored to",
+            "reference_answer": "I am honored to represent our team."
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "text": "We have a brief window to ...",
+        "cn": "我们有短暂的机会……",
+        "example": "We have a brief window to buy groceries before the rain returns.",
+        "example_source": "adapted",
+        "prompt": "Describe a limited opportunity.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "雨暂时停了，你提醒家人趁现在出门买菜。",
+            "goal_en": "Describe a limited opportunity.",
+            "keywords": [
+              "buy",
+              "groceries"
+            ],
+            "starter": "We have a brief window to",
+            "reference_answer": "We have a brief window to buy groceries before the rain returns."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "朋友很快要赶火车，你提议现在喝杯咖啡。",
+            "goal_en": "Describe a limited opportunity.",
+            "keywords": [
+              "coffee",
+              "train"
+            ],
+            "starter": "We have a brief window to",
+            "reference_answer": "We have a brief window to grab coffee before your train."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "服务器暂时空闲，你建议趁现在更新系统。",
+            "goal_en": "Describe a limited opportunity.",
+            "keywords": [
+              "update",
+              "system"
+            ],
+            "starter": "We have a brief window to",
+            "reference_answer": "We have a brief window to update the system."
+          }
+        ]
+      },
+      {
+        "text": "We are bracing for ...",
+        "cn": "我们正准备应对……",
+        "example": "We are bracing for a busy weekend.",
+        "example_source": "adapted",
+        "prompt": "Describe preparation for a difficult situation.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "假期家里客人很多，你告诉家人准备迎接忙碌周末。",
+            "goal_en": "Describe preparation for a difficult situation.",
+            "keywords": [
+              "busy",
+              "weekend"
+            ],
+            "starter": "We are bracing for",
+            "reference_answer": "We are bracing for a busy weekend."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "音乐节预计排长队，你告诉朋友提前做好准备。",
+            "goal_en": "Describe preparation for a difficult situation.",
+            "keywords": [
+              "long",
+              "queues"
+            ],
+            "starter": "We are bracing for",
+            "reference_answer": "We are bracing for long queues at the festival."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "团队预计客服需求上升，你在会上说明准备工作。",
+            "goal_en": "Describe preparation for a difficult situation.",
+            "keywords": [
+              "increase",
+              "requests"
+            ],
+            "starter": "We are bracing for",
+            "reference_answer": "We are bracing for an increase in support requests."
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "text": "I have gone back and forth on ...",
+        "cn": "我在……上反复犹豫",
+        "example": "I have gone back and forth on whether to move house.",
+        "example_source": "adapted",
+        "prompt": "Describe indecision between options.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "你一直在考虑是否搬家，向家人说明自己的犹豫。",
+            "goal_en": "Describe indecision between options.",
+            "keywords": [
+              "move",
+              "house"
+            ],
+            "starter": "I have gone back and forth on",
+            "reference_answer": "I have gone back and forth on whether to move house."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "你在两处旅行目的地之间犹豫，向朋友说明。",
+            "goal_en": "Describe indecision between options.",
+            "keywords": [
+              "beach",
+              "mountains"
+            ],
+            "starter": "I have gone back and forth on",
+            "reference_answer": "I have gone back and forth on choosing the beach or the mountains."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "你在考虑是否接受新职位，向同事解释。",
+            "goal_en": "Describe indecision between options.",
+            "keywords": [
+              "accept",
+              "role"
+            ],
+            "starter": "I have gone back and forth on",
+            "reference_answer": "I have gone back and forth on whether to accept the new role."
+          }
+        ]
+      },
+      {
+        "text": "We need to reach a deal on ...",
+        "cn": "我们需要就……达成协议",
+        "example": "We need to reach a deal on how to split the rent.",
+        "example_source": "adapted",
+        "prompt": "Identify an issue requiring agreement.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "你和室友需要协商如何分担房租。",
+            "goal_en": "Identify an issue requiring agreement.",
+            "keywords": [
+              "rent",
+              "split"
+            ],
+            "starter": "We need to reach a deal on",
+            "reference_answer": "We need to reach a deal on how to split the rent."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "朋友们一起租车旅行，需要商量费用分摊。",
+            "goal_en": "Identify an issue requiring agreement.",
+            "keywords": [
+              "travel",
+              "costs"
+            ],
+            "starter": "We need to reach a deal on",
+            "reference_answer": "We need to reach a deal on travel costs."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "供应商即将签约，你指出付款条款仍需协商。",
+            "goal_en": "Identify an issue requiring agreement.",
+            "keywords": [
+              "payment",
+              "terms"
+            ],
+            "starter": "We need to reach a deal on",
+            "reference_answer": "We need to reach a deal on payment terms."
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "text": "The main sticking point is ...",
+        "cn": "主要分歧是……",
+        "example": "The main sticking point is the high deposit.",
+        "example_source": "adapted",
+        "prompt": "Name the obstacle to agreement.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "家里想租新房，但押金太高，你说明障碍。",
+            "goal_en": "Name the obstacle to agreement.",
+            "keywords": [
+              "deposit",
+              "high"
+            ],
+            "starter": "The main sticking point is",
+            "reference_answer": "The main sticking point is the high deposit."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "朋友们想聚餐，但无法确定日期，你指出问题。",
+            "goal_en": "Name the obstacle to agreement.",
+            "keywords": [
+              "finding",
+              "date"
+            ],
+            "starter": "The main sticking point is",
+            "reference_answer": "The main sticking point is finding a date that works for everyone."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "合同快谈妥了，但交付时间仍有争议，你做汇报。",
+            "goal_en": "Name the obstacle to agreement.",
+            "keywords": [
+              "delivery",
+              "schedule"
+            ],
+            "starter": "The main sticking point is",
+            "reference_answer": "The main sticking point is the delivery schedule."
+          }
+        ]
+      },
+      {
+        "text": "We want to move away from ...",
+        "cn": "我们希望逐步摆脱……",
+        "example": "We want to move away from single-use plastic.",
+        "example_source": "adapted",
+        "prompt": "Explain a change in habits or methods.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "你和家人想减少一次性塑料，说明新目标。",
+            "goal_en": "Explain a change in habits or methods.",
+            "keywords": [
+              "single-use",
+              "plastic"
+            ],
+            "starter": "We want to move away from",
+            "reference_answer": "We want to move away from single-use plastic."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "你们聚会总在同一餐馆，向朋友提议改变。",
+            "goal_en": "Explain a change in habits or methods.",
+            "keywords": [
+              "same",
+              "restaurant"
+            ],
+            "starter": "We want to move away from",
+            "reference_answer": "We want to move away from always meeting at the same restaurant."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "团队准备减少手工报表，你说明改进方向。",
+            "goal_en": "Explain a change in habits or methods.",
+            "keywords": [
+              "manual",
+              "reports"
+            ],
+            "starter": "We want to move away from",
+            "reference_answer": "We want to move away from manual reports."
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "text": "Please make your way to ...",
+        "cn": "请前往……",
+        "example": "Please make your way to the reception desk.",
+        "example_source": "adapted",
+        "prompt": "Politely direct someone to a place.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "你在社区活动接待来宾，请他们先到接待台。",
+            "goal_en": "Politely direct someone to a place.",
+            "keywords": [
+              "reception",
+              "desk"
+            ],
+            "starter": "Please make your way to",
+            "reference_answer": "Please make your way to the reception desk."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "你组织朋友聚餐，请大家前往后面的桌子。",
+            "goal_en": "Politely direct someone to a place.",
+            "keywords": [
+              "table",
+              "back"
+            ],
+            "starter": "Please make your way to",
+            "reference_answer": "Please make your way to the table at the back."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "你主持培训，请同事前往二号会议室。",
+            "goal_en": "Politely direct someone to a place.",
+            "keywords": [
+              "meeting",
+              "room"
+            ],
+            "starter": "Please make your way to",
+            "reference_answer": "Please make your way to meeting room two."
+          }
+        ]
+      },
+      {
+        "text": "We are working closely with ...",
+        "cn": "我们正与……密切合作",
+        "example": "We are working closely with our neighbors to improve the garden.",
+        "example_source": "adapted",
+        "prompt": "Describe active cooperation.",
+        "source_kind": "teaching",
+        "scenarios": [
+          {
+            "type": "daily",
+            "label": "Daily life",
+            "scene_zh": "你和邻居一起改善公共花园，向家人介绍合作。",
+            "goal_en": "Describe active cooperation.",
+            "keywords": [
+              "neighbors",
+              "garden"
+            ],
+            "starter": "We are working closely with",
+            "reference_answer": "We are working closely with our neighbors to improve the garden."
+          },
+          {
+            "type": "social",
+            "label": "Friends",
+            "scene_zh": "你和朋友组织活动，告诉另一位朋友你们正在联系场地方。",
+            "goal_en": "Describe active cooperation.",
+            "keywords": [
+              "venue",
+              "event"
+            ],
+            "starter": "We are working closely with",
+            "reference_answer": "We are working closely with the venue to organize the event."
+          },
+          {
+            "type": "work",
+            "label": "Work",
+            "scene_zh": "你向经理汇报与设计团队合作的情况。",
+            "goal_en": "Describe active cooperation.",
+            "keywords": [
+              "design",
+              "team"
+            ],
+            "starter": "We are working closely with",
+            "reference_answer": "We are working closely with the design team on the new layout."
+          }
+        ]
+      }
+    ]
+  ]
+}
