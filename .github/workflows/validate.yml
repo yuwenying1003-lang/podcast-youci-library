@@ -16,6 +16,8 @@ jobs:
         with:
           python-version: "3.x"
       - run: python scripts/validate_courses.py
+      - run: python scripts/build_catalog.py
+      - run: git diff --exit-code -- catalog.json
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
