@@ -5,8 +5,9 @@
   "compatibility_date": "2026-10-16",
   "workers_dev": true,
   "vars": {
-    "ALLOWED_ORIGIN": "https://yuwenying1003-lang.github.io",
+    "ALLOWED_ORIGINS": "https://yuwenying1003-lang.github.io,http://127.0.0.1:4173,http://localhost:4173",
     "GEMINI_MODEL": "gemini-3.8-flash",
+    "GEMINI_FALLBACK_MODEL": "gemini-3.5-flash-lite",
     "DAILY_LIMIT": "20",
     "TEAM_DOMAIN": "https://quiet-shape-8fb9.cloudflareaccess.com",
     "ACCESS_AUD": "cf165e3ae4054abf758bbafddd814096f32c274aa9d0e3b813982b606b6139b0"

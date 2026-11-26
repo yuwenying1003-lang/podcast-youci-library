@@ -66,12 +66,22 @@ export function buildPrompt(input) {
 参考答案（仅供理解场景，不是唯一答案）：${input.reference_answer}`;
 }
 
-export function corsHeaders(origin, allowedOrigin) {
-  if (origin !== allowedOrigin) return {};
+export function allowedOrigins(env = {}) {
+  const configured = env.ALLOWED_ORIGINS || env.ALLOWED_ORIGIN || '';
+  return String(configured).split(',').map(value => value.trim().replace(/\/$/, '')).filter(Boolean);
+}
+
+export function isAllowedOrigin(origin, env) {
+  if (!origin) return false;
+  return allowedOrigins(env).includes(String(origin).replace(/\/$/, ''));
+}
+
+export function corsHeaders(origin, env) {
+  if (!isAllowedOrigin(origin, env)) return {};
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Headers': 'authorization, content-type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Max-Age': '86400',
     Vary: 'Origin',
   };

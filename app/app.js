@@ -5,6 +5,7 @@ import { TtsService } from './services/tts.js?v=recorded-tts-6';
 import { SpeakingFeedbackClient } from './services/speaking-feedback.js';
 import { validPodcastId } from './services/protocol.js';
 import { AI_API_URL } from './config.js';
+import { mountLearningSync } from './services/learning-sync.js?v=1';
 
 const $ = id => document.getElementById(id);
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -493,3 +494,11 @@ async function start(refresh = false) {
 setupControls();
 const savedRate = Number(localStorage.getItem('youci-tts-rate')); if (savedRate >= .7 && savedRate <= 1.15) $('ttsRate').value = String(savedRate); $('ttsRateLabel').textContent = `${Number($('ttsRate').value).toFixed(2)}×`;
 loadVoices(); if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', loadVoices); syncAiAuth(); start();
+mountLearningSync(feedbackClient, () => {
+  progress = progressStore?.load() || {};
+  collection = loadCollection();
+  if (course) {
+    unit = Math.min(Math.max(0,Number(progress.unit) || 0),course.units.length - 1);
+    render();
+  }
+});

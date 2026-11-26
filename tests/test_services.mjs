@@ -292,16 +292,20 @@ test('AI frontend never contains a Gemini key and keeps feedback history local',
   assert.match(worker, /verifySession/);
 });
 
-test('Gemini 503 responses retry three times without changing models', async () => {
+test('Gemini 503 responses fall back to the lighter model', async () => {
   const input = { sentence: 'It is not worth the risk.', target_pattern: 'It is not worth the risk', scenario_zh: '解释风险。', reference_answer: 'It is not worth the risk.' };
-  let calls = 0; const waits = [];
+  const calls = []; const waits = [];
   const fetcher = async url => {
-    calls += 1; assert.match(url, /gemini-3\.8-flash:generateContent$/);
-    return { ok: false, status: 503, text: async () => 'UNAVAILABLE', body: { cancel: async () => {} } };
+    calls.push(url);
+    if (url.includes('gemini-3.8-flash')) return { ok: false, status: 503, text: async () => 'UNAVAILABLE', body: { cancel: async () => {} } };
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({
+      status: 'correct', grammar_feedback_zh: '语法正确。', pattern_usage_feedback_zh: '句式自然。', corrected_sentence: input.sentence, natural_alternative: 'The risk is not worth taking.', brief_explanation_zh: '表达清楚。',
+    }) }] } }] }), { status: 200 });
   };
-  await assert.rejects(callGemini(input, { GEMINI_API_KEY: 'test-only', GEMINI_MODEL: 'gemini-3.8-flash' }, fetcher, async ms => waits.push(ms)), /重试 3 次/);
-  assert.equal(calls, 3);
-  assert.equal(waits.length, 2);
+  const result = await callGemini(input, { GEMINI_API_KEY: 'test-only', GEMINI_MODEL: 'gemini-3.8-flash', GEMINI_FALLBACK_MODEL: 'gemini-3.5-flash-lite' }, fetcher, async ms => waits.push(ms));
+  assert.equal(result.status, 'correct');
+  assert.equal(calls.filter(url => url.includes('gemini-3.8-flash')).length, 2);
+  assert.equal(calls.filter(url => url.includes('gemini-3.5-flash-lite')).length, 1);
 });
 
 test.skip('legacy editorial shell contract (replaced by approved prototype shell)', async () => {
