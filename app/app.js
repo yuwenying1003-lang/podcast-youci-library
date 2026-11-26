@@ -1,3 +1,4 @@
+import { practiceState, filledScenarios } from './services/chunk-practice.js?v=1';
 import { AudioClient } from './services/audio-client.js?v=mobile-audio-2';
 import { loadCourse } from './services/course-loader.js';
 import { ProgressStore } from './services/progress.js';
@@ -5,7 +6,7 @@ import { TtsService } from './services/tts.js?v=recorded-tts-6';
 import { SpeakingFeedbackClient } from './services/speaking-feedback.js';
 import { validPodcastId } from './services/protocol.js';
 import { AI_API_URL } from './config.js';
-import { mountLearningSync } from './services/learning-sync.js?v=1';
+import { mountLearningSync } from './services/learning-sync.js?v=2';
 
 const $ = id => document.getElementById(id);
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -338,37 +339,91 @@ function renderChunks() {
     const example = node('div', 'example-row'); example.append(node('p', '', item.example), speechButton(item.example, true, 'Read model example')); detail.append(example);
   }
   const scenarios = item.scenarios || [{ type:'daily', label:'Daily life', scene_zh:item.prompt || '', reference_answer:item.example }];
-  const stored = (lesson().patterns || {})[selectedChunk];
-  const state = typeof stored === 'string' ? { sentence:stored, scenario:0 } : (stored || { sentence:'', scenario:0 });
+  const ownerUnit = unit, ownerChunk = selectedChunk;
+  const state = practiceState((lesson().patterns || {})[ownerChunk], scenarios);
+  const persist = () => {
+    const target = ((progress.lessons ??= {})[ownerUnit] ??= {});
+    (target.patterns ??= {})[ownerChunk] = state;
+    progressStore?.save(progress);
+  };
   const scenarioRow = node('div', 'scenario-row');
   const scenarioSelect = document.createElement('select'); scenarioSelect.setAttribute('aria-label', 'Choose a speaking situation');
-  scenarios.forEach((scenario, index) => { const option = node('option', '', ({ daily:'Daily life', social:'Friends', work:'Work' })[scenario.type] || scenario.label || `Scenario ${index + 1}`); option.value = index; scenarioSelect.append(option); });
-  scenarioSelect.value = String(Math.min(state.scenario || 0, scenarios.length - 1));
-  const exampleToggle = button('Show example', 'outline'); exampleToggle.setAttribute('aria-expanded', 'false');
-  scenarioRow.append(scenarioSelect, exampleToggle); detail.append(scenarioRow);
-  const scene = node('p', 'muted'); const reference = node('div', 'example-row'); reference.hidden = true;
-  const refreshScenario = () => { const selected = scenarios[Number(scenarioSelect.value)] || scenarios[0]; scene.textContent = selected.scene_zh || ''; reference.replaceChildren(node('p', '', selected.reference_answer || item.example || ''), speechButton(selected.reference_answer || item.example || item.text, true, 'Read reference example')); state.scenario = Number(scenarioSelect.value); (lesson().patterns ??= {})[selectedChunk] = state; save(); };
-  scenarioSelect.onchange = refreshScenario;
-  exampleToggle.onclick = () => { const expanded = reference.hidden; reference.hidden = !expanded; exampleToggle.textContent = expanded ? 'Hide example' : 'Show example'; exampleToggle.setAttribute('aria-expanded', String(expanded)); };
-  refreshScenario(); detail.append(scene, reference, node('div', 'section-label', 'MAKE IT YOURS'));
-  const input = document.createElement('input'); input.type = 'text'; input.maxLength = 500; input.placeholder = 'Write your own English sentence…'; input.setAttribute('aria-label', 'Your English sentence'); input.value = state.sentence || '';
-  input.oninput = () => { state.sentence = input.value; (lesson().patterns ??= {})[selectedChunk] = state; save(); };
-  detail.append(input);
-  const result = node('div', 'ai-feedback'); result.hidden = true; result.setAttribute('role', 'status'); result.setAttribute('aria-live', 'polite');
-  const controls = node('div', 'buttons');
-  const saveSentence = button('Save Sentence', 'outline', () => { state.sentence = input.value.trim(); (lesson().patterns ??= {})[selectedChunk] = state; save(); toast(state.sentence ? 'Sentence saved.' : 'Empty sentence saved.'); });
-  const check = button('✦ AI Check', 'primary', async () => {
-    if (!input.value.trim()) { result.hidden = false; result.className = 'ai-feedback error'; result.textContent = '请先填写英文句子。'; input.focus(); return; }
-    const selected = scenarios[Number(scenarioSelect.value)] || scenarios[0];
-    check.disabled = true; check.textContent = 'Checking…'; result.hidden = false; result.className = 'ai-feedback'; result.textContent = '正在调用真实 AI 检查…'; result.setAttribute('aria-busy', 'true');
+  const label = scenario => ({daily:'日常生活',social:'朋友社交',work:'工作场景'})[scenario.type] || scenario.label;
+  scenarios.forEach((scenario,index) => { const option = node('option','',label(scenario)); option.value = index; scenarioSelect.append(option); });
+  scenarioSelect.value = String(state.scenario);
+  const exampleToggle = button('Show example','outline'); exampleToggle.setAttribute('aria-expanded','false');
+  scenarioRow.append(scenarioSelect,exampleToggle); detail.append(scenarioRow);
+  const scene = node('p','muted'), reference = node('div','example-row'); reference.hidden = true;
+  const input = document.createElement('input'); input.type = 'text'; input.maxLength = 500;
+  input.placeholder = '为当前场景写一句英语（选填）'; input.setAttribute('aria-label','Your English sentence');
+  const summary = node('p','muted');
+  const result = node('div','ai-feedback'); result.hidden = true; result.setAttribute('role','status'); result.setAttribute('aria-live','polite');
+  const controls = node('div','buttons');
+  const updateSummary = () => {
+    const count = filledScenarios(state,scenarios).length;
+    summary.textContent = `已填写 ${count} / ${scenarios.length} 个场景 · 可任选场景，AI Check 检查所有已填句子`;
+    scenarios.forEach((scenario,index) => { scenarioSelect.options[index].textContent = `${label(scenario)}${state.sentences[scenario.type]?.trim() ? ' · 已填写' : ''}`; });
+  };
+  const renderFeedback = () => {
+    result.replaceChildren();
+    for (const scenario of scenarios) {
+      const saved = state.feedbackByScenario[scenario.type];
+      if (!saved) continue;
+      const card = node('section','');
+      card.append(node('div','section-label',label(scenario)),node('p','',saved.sentence));
+      if (saved.sentence !== String(state.sentences[scenario.type] || '').trim()) card.append(node('p','muted','句子已修改，以下是上次检查结果。'));
+      if (saved.feedback) { const body = node('div',''); showFeedback(body,saved.feedback); card.append(body); }
+      else card.append(node('p','',saved.error || '尚未检查成功。'));
+      result.append(card);
+    }
+    result.hidden = !result.childElementCount;
+  };
+  const storeInput = () => { state.sentences[scenarios[state.scenario].type] = input.value; persist(); updateSummary(); };
+  const refreshScenario = () => {
+    const selected = scenarios[state.scenario];
+    scene.textContent = selected.scene_zh || '';
+    input.value = state.sentences[selected.type] || '';
+    reference.hidden = true; exampleToggle.textContent = 'Show example'; exampleToggle.setAttribute('aria-expanded','false');
+    reference.replaceChildren(node('p','',selected.reference_answer || item.example || ''),speechButton(selected.reference_answer || item.example || item.text,true,'Read reference example'));
+    updateSummary();
+  };
+  scenarioSelect.onchange = () => { storeInput(); state.scenario = Number(scenarioSelect.value); refreshScenario(); persist(); };
+  input.oninput = () => { storeInput(); renderFeedback(); };
+  exampleToggle.onclick = () => { const expanded = reference.hidden; reference.hidden = !expanded; exampleToggle.textContent = expanded ? 'Hide example' : 'Show example'; exampleToggle.setAttribute('aria-expanded',String(expanded)); };
+  const saveSentence = button('Save Sentence','outline',() => { input.value = input.value.trim(); storeInput(); toast(input.value ? '当前场景句子已保存。' : '当前场景已清空，其他场景句子仍保留。'); });
+  const check = button('✓ AI Check','primary',async () => {
+    storeInput();
+    const submitted = filledScenarios(state,scenarios);
+    if (!submitted.length) { toast('请至少填写一个场景的英语句子。'); input.focus(); return; }
+    check.disabled = true; scenarioSelect.disabled = true; input.disabled = true; saveSentence.disabled = true;
+    result.setAttribute('aria-busy','true');
+    let completed = 0;
     try {
-      const feedback = await feedbackClient.check({ sentence:input.value, target_pattern:item.text, scenario_zh:selected.scene_zh, reference_answer:selected.reference_answer });
-      showFeedback(result, feedback);
-      const history = (lesson().speakingHistory ??= []); history.unshift({ pattern:item.text, scenario:selected.type, sentence:input.value.trim(), feedback, checkedAt:new Date().toISOString() }); if (history.length > 50) history.length = 50; save();
-      $('aiAuthStatus').textContent = `已登录 · 今日还可检查 ${feedback.remaining} 次`;
-    } catch (error) { result.className = 'ai-feedback error'; result.textContent = error.message; if (!feedbackClient.signedIn()) $('aiAuthStatus').textContent = '尚未登录'; }
-    finally { result.removeAttribute('aria-busy'); check.disabled = false; check.textContent = '✦ AI Check'; }
+      for (const selected of submitted) {
+        check.textContent = `检查中 ${completed + 1} / ${submitted.length}`;
+        const checkedAt = new Date().toISOString();
+        try {
+          const feedback = await feedbackClient.check({sentence:selected.sentence,target_pattern:item.text,scenario_zh:selected.scene_zh,reference_answer:selected.reference_answer});
+          state.feedbackByScenario[selected.type] = {sentence:selected.sentence,feedback,checkedAt};
+          const target = ((progress.lessons ??= {})[ownerUnit] ??= {});
+          const history = (target.speakingHistory ??= []);
+          history.unshift({pattern:item.text,scenario:selected.type,sentence:selected.sentence,feedback,checkedAt});
+          if (history.length > 50) history.length = 50;
+          $('aiAuthStatus').textContent = `今日还可检查 ${feedback.remaining} 句`;
+        } catch (error) {
+          state.feedbackByScenario[selected.type] = {sentence:selected.sentence,error:error.message,checkedAt};
+        }
+        completed++; persist(); renderFeedback();
+        if (!feedbackClient.signedIn()) break;
+      }
+    } finally {
+      result.removeAttribute('aria-busy'); check.disabled = false; scenarioSelect.disabled = false; input.disabled = false; saveSentence.disabled = false;
+      check.textContent = '✓ AI Check';
+    }
   });
+  refreshScenario(); renderFeedback();
+  detail.append(scene,reference,node('div','section-label','MAKE IT YOURS'),input,summary);
+
   controls.append(saveSentence, check); detail.append(controls, result); area.append(detail);
 }
 

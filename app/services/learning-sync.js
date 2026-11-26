@@ -41,6 +41,7 @@ export function mountLearningSync(auth, onApply) {
   }
   async function sync(choice) {
     if (busy || (blocked && !choice)) return;
+    if (document.querySelector('#chunkArea [aria-busy="true"]')) return;
     if (!auth.signedIn()) { say('尚未登录：当前记录仅保存在本机。'); return; }
     if (!navigator.onLine) { say('离线：记录已保存在本机，联网后继续同步。'); return; }
     busy = true;
