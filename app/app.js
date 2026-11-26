@@ -3,7 +3,7 @@ import { AudioClient } from './services/audio-client.js?v=mobile-audio-2';
 import { loadCourse } from './services/course-loader.js';
 import { ProgressStore } from './services/progress.js';
 import { TtsService } from './services/tts.js?v=recorded-tts-6';
-import { SpeakingFeedbackClient } from './services/speaking-feedback.js';
+import { SpeakingFeedbackClient } from './services/speaking-feedback.js?v=fast-check-3';
 import { validPodcastId } from './services/protocol.js';
 import { AI_API_URL } from './config.js';
 import { mountLearningSync } from './services/learning-sync.js?v=2';
@@ -398,9 +398,9 @@ function renderChunks() {
     check.disabled = true; scenarioSelect.disabled = true; input.disabled = true; saveSentence.disabled = true;
     result.setAttribute('aria-busy','true');
     let completed = 0;
+    check.textContent = `Checking 0 / ${submitted.length}`;
     try {
-      for (const selected of submitted) {
-        check.textContent = `检查中 ${completed + 1} / ${submitted.length}`;
+      await Promise.all(submitted.map(async selected => {
         const checkedAt = new Date().toISOString();
         try {
           const feedback = await feedbackClient.check({sentence:selected.sentence,target_pattern:item.text,scenario_zh:selected.scene_zh,reference_answer:selected.reference_answer});
@@ -414,8 +414,8 @@ function renderChunks() {
           state.feedbackByScenario[selected.type] = {sentence:selected.sentence,error:error.message,checkedAt};
         }
         completed++; persist(); renderFeedback();
-        if (!feedbackClient.signedIn()) break;
-      }
+        check.textContent = `Checked ${completed} / ${submitted.length}`;
+      }));
     } finally {
       result.removeAttribute('aria-busy'); check.disabled = false; scenarioSelect.disabled = false; input.disabled = false; saveSentence.disabled = false;
       check.textContent = '✓ AI Check';

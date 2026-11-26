@@ -38,6 +38,7 @@ export class SpeakingFeedbackClient {
     try {
       response = await this.browser.fetch(`${this.baseUrl}/v1/feedback`, {
         method: 'POST',
+        signal: AbortSignal.timeout(22000),
         headers: { Authorization: `Bearer ${this.token()}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(input),
       });

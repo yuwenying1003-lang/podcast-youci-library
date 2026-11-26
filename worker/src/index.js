@@ -28,7 +28,7 @@ async function useDailyQuota(db, hash, limit) {
   return result ? { allowed: true, remaining: Math.max(0, limit - result.request_count) } : { allowed: false, remaining: 0 };
 }
 
-export async function callGemini(input, env, fetcher = fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), timeoutMs = 12000) {
+export async function callGemini(input, env, fetcher = fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms)), timeoutMs = 8000) {
   if (!env.GEMINI_API_KEY) throw new Error('Gemini API Key 尚未配置。');
   const models = [...new Set([
     env.GEMINI_MODEL || 'gemini-3.8-flash',
@@ -42,24 +42,22 @@ export async function callGemini(input, env, fetcher = fetch, sleep = ms => new 
       generationConfig: { temperature: 0.2, maxOutputTokens: 900, responseMimeType: 'application/json', responseJsonSchema: feedbackSchema() },
     }),
   };
-  let response; let model = models[0]; let lastTransportError;
+  let successfulData; let response; let model = models[0]; let lastTransportError;
   for (const candidate of models) {
     model = candidate;
-    for (let attempt = 0; attempt < 2; attempt += 1) {
+    {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
         response = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, { ...request, signal: controller.signal });
+        if (response.ok) successfulData = await response.json();
         lastTransportError = undefined;
       } catch (error) {
         lastTransportError = error;
         response = undefined;
       } finally { clearTimeout(timer); }
       if (response && response.status !== 503 && response.status !== 408 && response.status < 500) break;
-      if (attempt === 0) {
-        await response?.body?.cancel().catch(() => {});
-        await sleep(500 + Math.floor(Math.random() * 250));
-      }
+
     }
     if (response && response.status !== 503 && response.status !== 408 && response.status < 500) break;
     console.warn('gemini_model_fallback', JSON.stringify({ timestamp: new Date().toISOString(), model, status: response?.status || null, category: lastTransportError?.name === 'AbortError' ? 'api_timeout' : response ? 'api_unavailable' : 'api_network_error' }));
@@ -72,7 +70,7 @@ export async function callGemini(input, env, fetcher = fetch, sleep = ms => new 
     if (response.status === 503) throw new Error('Gemini 当前繁忙，主模型和备用模型均不可用，请稍后再试。');
     throw new Error(`Gemini 请求失败 (${response.status}${detail.includes('API_KEY') ? ', key configuration' : ''})。`);
   }
-  const data = await response.json();
+  const data = successfulData;
   const text = data?.candidates?.[0]?.content?.parts?.map(part => part.text || '').join('');
   if (!text) throw new Error('Gemini 没有返回可用评价。');
   return validateGeminiFeedback(JSON.parse(text));

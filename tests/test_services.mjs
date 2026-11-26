@@ -304,7 +304,7 @@ test('Gemini 503 responses fall back to the lighter model', async () => {
   };
   const result = await callGemini(input, { GEMINI_API_KEY: 'test-only', GEMINI_MODEL: 'gemini-3.8-flash', GEMINI_FALLBACK_MODEL: 'gemini-3.5-flash-lite' }, fetcher, async ms => waits.push(ms));
   assert.equal(result.status, 'correct');
-  assert.equal(calls.filter(url => url.includes('gemini-3.8-flash')).length, 2);
+  assert.equal(calls.filter(url => url.includes('gemini-3.8-flash')).length, 1);
   assert.equal(calls.filter(url => url.includes('gemini-3.5-flash-lite')).length, 1);
 });
 
@@ -330,3 +330,15 @@ test.skip('legacy editorial shell contract (replaced by approved prototype shell
   assert.match(app, /aria-busy/);
   assert.match(app, /scaleX/);
 });
+
+test('Gemini requests time out, retry, and return control to the learner', async () => {
+  const input = { sentence: 'It is not worth the risk.', target_pattern: 'It is not worth the risk', scenario_zh: '解释风险。', reference_answer: 'It is not worth the risk.' };
+  let calls = 0;
+  const fetcher = (_url, request) => new Promise((resolve, reject) => {
+    calls += 1;
+    request.signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })));
+  });
+  await assert.rejects(callGemini(input, { GEMINI_API_KEY: 'test-only' }, fetcher, async () => {}, 1), /Gemini/);
+  assert.equal(calls, 2);
+});
+
