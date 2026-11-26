@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate all Podcast Youci course files using only Python's standard library."""
+"""Validate all Podlingora course files using only Python's standard library."""
 
 from __future__ import annotations
 

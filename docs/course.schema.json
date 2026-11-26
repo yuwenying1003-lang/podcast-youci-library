@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yuwenying1003-lang.github.io/podcast-youci-library/docs/course.schema.json",
-  "title": "Podcast Youci course",
+  "title": "Podlingora course",
   "type": "object",
   "required": ["meta", "units", "vocab", "expressions", "patterns"],
   "properties": {

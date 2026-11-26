@@ -1,3 +1,4 @@
+import { LEGACY_SESSION_EVENT } from '../../app/services/legacy-identifiers.js';
 import { allowedOrigins, buildPrompt, corsHeaders, feedbackSchema, isAllowedOrigin, validateFeedbackInput, validateGeminiFeedback } from './core.js';
 import { issueSession, subjectHash, verifyAccess, verifySession } from './auth.js';
 import { learningSync } from './learning-sync.js';
@@ -11,10 +12,10 @@ function sessionPage(token, allowedOrigin, state) {
   const safeToken = JSON.stringify(token).replace(/</g, '\\u003c');
   const safeOrigin = JSON.stringify(allowedOrigin).replace(/</g, '\\u003c');
   const safeState = JSON.stringify(state).replace(/</g, '\\u003c');
-  return new Response(`<!doctype html><meta charset="utf-8"><title>Podcast Youci AI Login</title>
+  return new Response(`<!doctype html><meta charset="utf-8"><title>Podlingora Login</title>
 <style>body{font:16px system-ui;padding:2rem;color:#183326}p{max-width:35rem}</style>
 <h1>AI Feedback 登录成功</h1><p>正在把安全会话交给学习页面，此窗口可以自动关闭。</p>
-<script>if(window.opener){window.opener.postMessage({type:'PODCAST_YOUCI_AI_SESSION',token:${safeToken},state:${safeState}},${safeOrigin});setTimeout(()=>window.close(),400)}<\/script>`, {
+<script>if(window.opener){window.opener.postMessage({type:${JSON.stringify(LEGACY_SESSION_EVENT)},token:${safeToken},state:${safeState}},${safeOrigin});setTimeout(()=>window.close(),400)}<\/script>`, {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' },
   });
 }

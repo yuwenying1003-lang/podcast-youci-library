@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Podcast Youci v3 (Chrome / Edge)",
+  "name": "Podlingora v3 (Chrome / Edge)",
   "version": "3.0.0",
-  "description": "Secure ListenLeap integration for the remotely updated Podcast Youci learning UI.",
+  "description": "Secure ListenLeap integration for the remotely updated Podlingora learning UI.",
   "permissions": ["storage"],
   "host_permissions": ["https://app.listenleap.com/*"],
   "content_scripts": [{"matches": ["https://app.listenleap.com/*"], "js": ["content.js"], "run_at": "document_idle"}]

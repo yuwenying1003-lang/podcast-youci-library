@@ -1,4 +1,5 @@
-const SESSION_KEY = 'podcast-youci-ai-session';
+import { LEGACY_SESSION_KEY, LEGACY_SESSION_EVENT } from './legacy-identifiers.js';
+const SESSION_KEY = LEGACY_SESSION_KEY;
 
 export class SpeakingFeedbackClient {
   constructor(baseUrl, browser = window) {
@@ -13,12 +14,12 @@ export class SpeakingFeedbackClient {
   signIn() {
     if (!this.baseUrl) return Promise.reject(new Error('AI Feedback 服务地址尚未配置。'));
     return new Promise((resolve, reject) => {
-      const popup = this.browser.open(`${this.baseUrl}/session`, 'youci-ai-login', 'width=560,height=680');
+      const popup = this.browser.open(`${this.baseUrl}/session`, 'podlingora-login', 'width=560,height=680');
       if (!popup) return reject(new Error('登录窗口被浏览器阻止，请允许弹出窗口后重试。'));
       const expectedOrigin = new URL(this.baseUrl).origin;
       const timer = this.browser.setTimeout(() => finish(new Error('登录超时，请重试。')), 120000);
       const onMessage = event => {
-        if (event.origin !== expectedOrigin || event.source !== popup || event.data?.type !== 'PODCAST_YOUCI_AI_SESSION') return;
+        if (event.origin !== expectedOrigin || event.source !== popup || event.data?.type !== LEGACY_SESSION_EVENT) return;
         if (typeof event.data.token !== 'string' || event.data.token.split('.').length !== 3) return finish(new Error('登录会话无效。'));
         this.browser.sessionStorage.setItem(SESSION_KEY, event.data.token);
         finish(null, true);

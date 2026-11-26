@@ -1,4 +1,4 @@
-# Podcast Youci v3 architecture
+# Podlingora v3 architecture
 
 The extension is a stable, privileged integration shell. It detects the current
 ListenLeap podcast, owns a shadow-DOM panel, embeds the allowlisted GitHub Pages app,

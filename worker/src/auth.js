@@ -1,4 +1,5 @@
 import { createRemoteJWKSet, jwtVerify, SignJWT } from 'jose';
+import { LEGACY_ISSUER, LEGACY_AUDIENCE } from '../../app/services/legacy-identifiers.js';
 
 const encoder = new TextEncoder();
 const jwksByDomain = new Map();
@@ -28,8 +29,8 @@ export async function issueSession(subject, env) {
     .setSubject(subject)
     .setIssuedAt()
     .setExpirationTime('8h')
-    .setIssuer('podcast-youci-speaking-ai')
-    .setAudience('podcast-youci-web')
+    .setIssuer('podlingora-speaking-ai')
+    .setAudience('podlingora-web')
     .sign(secret(env));
 }
 
@@ -37,8 +38,8 @@ export async function verifySession(request, env) {
   const match = /^Bearer\s+(.+)$/i.exec(request.headers.get('Authorization') || '');
   if (!match) throw new Error('请先登录 AI Feedback。');
   const { payload } = await jwtVerify(match[1], secret(env), {
-    issuer: 'podcast-youci-speaking-ai',
-    audience: 'podcast-youci-web',
+    issuer: ['podlingora-speaking-ai', LEGACY_ISSUER],
+    audience: ['podlingora-web', LEGACY_AUDIENCE],
   });
   if (payload.scope !== 'speaking:feedback' || !payload.sub) throw new Error('登录会话无效。');
   return payload;

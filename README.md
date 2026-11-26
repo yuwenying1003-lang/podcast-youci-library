@@ -1,6 +1,15 @@
-# Podcast Youci course library
+# Podlingora course library
 
-Static course data for the Podcast Youci browser extension. GitHub Pages serves one
+Product, package, extension and release artifact names use **Podlingora**.
+Existing GitHub Pages URLs and Cloudflare Worker/database resource identifiers
+retain their deployed names until a separate hosting migration. Existing browser
+storage, extension protocol and login message identifiers are compatibility keys,
+not product branding; shared aliases live in `app/services/legacy-identifiers.js`.
+Keep these aliases to preserve saved learning records and installed extensions.
+New sessions use Podlingora issuer/audience names; signed legacy sessions remain
+accepted until their normal expiry. Archived filenames in `.gitignore` stay ignored.
+
+Static course data for the Podlingora browser extension. GitHub Pages serves one
 UTF-8 JSON document per ListenLeap episode from:
 
 `https://yuwenying1003-lang.github.io/podcast-youci-library/courses/<episode-id>.json`

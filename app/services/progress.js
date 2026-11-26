@@ -1,5 +1,6 @@
+import { LEGACY_PROGRESS_PREFIX } from './legacy-identifiers.js';
 export class ProgressStore {
-  constructor(podcastId) { this.key = `podcast-youci-progress-v3-${podcastId}`; }
+  constructor(podcastId) { this.key = `${LEGACY_PROGRESS_PREFIX}${podcastId}`; }
   load() { try { return JSON.parse(localStorage.getItem(this.key) || '{}'); } catch { return {}; } }
   save(value) { localStorage.setItem(this.key, JSON.stringify(value)); }
 }

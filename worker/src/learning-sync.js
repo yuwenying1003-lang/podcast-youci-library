@@ -1,3 +1,4 @@
+import { LEGACY_PROGRESS_PREFIX } from '../../app/services/legacy-identifiers.js';
 import { verifySession, subjectHash } from './auth.js';
 
 export function validateSnapshot(value) {
@@ -5,7 +6,7 @@ export function validateSnapshot(value) {
   const entries = Object.entries(value);
   if (entries.length > 300) throw new Error('Too many courses');
   for (const [key, item] of entries) {
-    if (!/^podcast-youci-progress-v3-[A-Za-z0-9_-]{1,128}$/.test(key) && key !== 'podlingora-learning-collection-v1') throw new Error('Invalid learning key');
+    if (!new RegExp(`^${LEGACY_PROGRESS_PREFIX}[A-Za-z0-9_-]{1,128}$`).test(key) && key !== 'podlingora-learning-collection-v1') throw new Error('Invalid learning key');
     if (typeof item !== 'string') throw new Error('Invalid learning value');
     const parsed = JSON.parse(item);
     if (!parsed || typeof parsed !== 'object' || (key === 'podlingora-learning-collection-v1' ? !Array.isArray(parsed) : Array.isArray(parsed))) throw new Error('Invalid learning data');

@@ -1,3 +1,4 @@
+import { LEGACY_VOICE_KEY, LEGACY_RATE_KEY } from './services/legacy-identifiers.js';
 import { practiceState, filledScenarios } from './services/chunk-practice.js?v=1';
 import { AudioClient } from './services/audio-client.js?v=mobile-audio-2';
 import { loadCourse } from './services/course-loader.js';
@@ -474,7 +475,7 @@ function syncAiAuth(message = '') {
 }
 
 function loadVoices() {
-  const voices = tts.voices(), selected = localStorage.getItem('youci-voice-name') || '';
+  const voices = tts.voices(), selected = localStorage.getItem(LEGACY_VOICE_KEY) || '';
   $('voiceSelect').replaceChildren(...voices.map(voice => { const option = node('option', '', `${voice.name} · ${voice.lang}`); option.value = voice.name; return option; }));
   const preferred = voices.find(voice => voice.name === selected) || voices.find(voice => /^en-US$/i.test(voice.lang)) || voices.find(voice => /^en-GB$/i.test(voice.lang)) || voices[0];
   if (preferred) $('voiceSelect').value = preferred.name;
@@ -492,9 +493,9 @@ function setupControls() {
   $('rate').onchange = event => command('AUDIO_SET_RATE', { rate:Number(event.target.value) });
   $('ready').onchange = event => { lesson().listened = event.target.checked; save(); toast(event.target.checked ? 'Listening marked complete.' : 'Listening mark removed.'); };
   $('saveUnit').onclick = () => { Object.assign(lesson(), { listened:true, done:true, notes:$('notes').value }); save(); render(); toast('Unit progress saved.'); };
-  $('export').onclick = () => { const blob = new Blob([JSON.stringify({ format:'podcast-youci-progress-v3', podcastId, progress, collection }, null, 2)], { type:'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `podlingora-${podcastId}-progress.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); };
-  $('ttsRate').oninput = event => { $('ttsRateLabel').textContent = `${Number(event.target.value).toFixed(2)}×`; localStorage.setItem('youci-tts-rate', event.target.value); };
-  $('voiceSelect').onchange = event => localStorage.setItem('youci-voice-name', event.target.value);
+  $('export').onclick = () => { const blob = new Blob([JSON.stringify({ format:'podlingora-progress-v3', podcastId, progress, collection }, null, 2)], { type:'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `podlingora-${podcastId}-progress.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); };
+  $('ttsRate').oninput = event => { $('ttsRateLabel').textContent = `${Number(event.target.value).toFixed(2)}×`; localStorage.setItem(LEGACY_RATE_KEY, event.target.value); };
+  $('voiceSelect').onchange = event => localStorage.setItem(LEGACY_VOICE_KEY, event.target.value);
   $('refreshVoices').onclick = () => { loadVoices(); toast('English voice list refreshed.'); };
   $('testVoice').onclick = event => speak('Podlingora voice test.', event.currentTarget);
   $('aiLogin').onclick = async () => { syncAiAuth('正在登录…'); try { await feedbackClient.signIn(); syncAiAuth('AI Feedback ready.'); } catch (error) { syncAiAuth(error.message); } };
@@ -547,7 +548,7 @@ async function start(refresh = false) {
 }
 
 setupControls();
-const savedRate = Number(localStorage.getItem('youci-tts-rate')); if (savedRate >= .7 && savedRate <= 1.15) $('ttsRate').value = String(savedRate); $('ttsRateLabel').textContent = `${Number($('ttsRate').value).toFixed(2)}×`;
+const savedRate = Number(localStorage.getItem(LEGACY_RATE_KEY)); if (savedRate >= .7 && savedRate <= 1.15) $('ttsRate').value = String(savedRate); $('ttsRateLabel').textContent = `${Number($('ttsRate').value).toFixed(2)}×`;
 loadVoices(); if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', loadVoices); syncAiAuth(); start();
 mountLearningSync(feedbackClient, () => {
   progress = progressStore?.load() || {};

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  if (window.__podcastYouciV3) return;
+  if (window.__podlingoraV3 || window.__podcastYouciV3) return;
+  window.__podlingoraV3 = true;
   window.__podcastYouciV3 = true;
 
   const APP_ORIGIN = 'https://yuwenying1003-lang.github.io';
@@ -78,7 +79,7 @@
   }, true);
 
   function createPanel() {
-    const host = document.createElement('div'); host.id = 'podcast-youci-v3-root';
+    const host = document.createElement('div'); host.id = 'podlingora-v3-root';
     Object.assign(host.style, { position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '2147483647' });
     const shadow = host.attachShadow({ mode: 'closed' });
     const style = document.createElement('style'); style.textContent = `

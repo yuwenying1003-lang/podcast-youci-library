@@ -1,5 +1,6 @@
+import { LEGACY_PROGRESS_PREFIX } from './legacy-identifiers.js';
 const COLLECTION = 'podlingora-learning-collection-v1';
-const PREFIX = 'podcast-youci-progress-v3-';
+const PREFIX = LEGACY_PROGRESS_PREFIX;
 const META = 'podlingora-cloud-sync-v1';
 const equal = (a,b) => JSON.stringify(Object.entries(a || {}).sort()) === JSON.stringify(Object.entries(b || {}).sort());
 export function snapshot(storage) {
