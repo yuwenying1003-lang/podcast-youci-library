@@ -297,7 +297,7 @@ function renderCollection() {
     const text = node('div', 'entry-main');
     text.append(node('div', 'entry-title', entry.text), node('div', 'entry-desc', `${entry.meaning || ''} · ${entry.episodeTitle || entry.podcastId} · Unit ${Number(entry.unit) + 1}`));
     const controls = node('div', 'entry-actions');
-    const remove = button('移除', 'outline', () => {
+    const remove = button('×', 'icon-btn', () => {
       collection = collection.filter(item => item.id !== entry.id);
       saveCollection();
       document.querySelectorAll('[data-bookmark-id]').forEach(control => {
@@ -310,6 +310,8 @@ function renderCollection() {
       toast('已从收藏中移除');
     });
     remove.setAttribute('aria-label', `移除收藏：${entry.text}`);
+    remove.title = `移除收藏：${entry.text}`;
+    remove.style.fontSize = '24px';
     controls.append(speechButton(entry.text, false, `Pronounce saved item: ${entry.text}`), remove);
     row.append(text, controls);
     destination.append(row);
