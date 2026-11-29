@@ -1,3 +1,4 @@
+import { mountNotebook } from './services/notebook.js';
 import { LEGACY_VOICE_KEY, LEGACY_RATE_KEY } from './services/legacy-identifiers.js';
 import { practiceState, filledScenarios } from './services/chunk-practice.js?v=1';
 import { AudioClient } from './services/audio-client.js?v=mobile-audio-2';
@@ -27,6 +28,7 @@ const progressStore = validPodcastId(podcastId) ? new ProgressStore(podcastId) :
 const tts = new TtsService();
 const feedbackClient = new SpeakingFeedbackClient(AI_API_URL);
 let course;
+let notebook;
 let unit = 0;
 let tab = 'words';
 let difficulty = 'All';
@@ -464,12 +466,12 @@ function renderHeader() {
   $('unitRange').textContent = `Original audio · ${current.start}–${current.end}`; $('unitTitle').textContent = current.title; $('counts').textContent = `${words.length} / ${phrases.length} / ${chunks.length}`;
   const zh = current.recap_zh || ''; $('storyZh').textContent = zh; $('storyZh').hidden = !zh; $('storyEn').textContent = current.preview;
   $('clues').textContent = [...phrases.slice(0, 4).map(item => item.text), ...words.slice(0, 2).map(item => item.word)].join(' · ');
-  const state = lesson(); $('ready').checked = Boolean(state.listened); $('notes').value = state.notes || '';
+  const state = lesson(); $('ready').checked = Boolean(state.listened);
   const complete = Object.values(progress.lessons || {}).filter(value => value.done).length; const percent = course.units.length ? Math.round(complete / course.units.length * 100) : 0;
   $('progressSummary').textContent = `${complete} of ${course.units.length} units completed.`; $('progressFill').style.transform = `scaleX(${percent / 100})`; $('progressFill').parentElement.setAttribute('aria-valuenow', String(percent));
 }
 
-function render() { renderHeader(); renderBody(); renderCollection(); }
+function render() { renderHeader(); renderBody(); renderCollection(); notebook?.refresh(); }
 
 function syncAiAuth(message = '') {
   const signedIn = feedbackClient.signedIn(); $('aiLogin').hidden = signedIn; $('aiLogout').hidden = !signedIn; $('aiAuthStatus').textContent = message || (signedIn ? 'AI Feedback ready.' : '尚未登录');
@@ -493,7 +495,7 @@ function setupControls() {
   $('pauseButton').onclick = async () => { const state = await command('AUDIO_GET_STATE'); if (state) command(state.paused ? 'AUDIO_PLAY' : 'AUDIO_PAUSE'); };
   $('rate').onchange = event => command('AUDIO_SET_RATE', { rate:Number(event.target.value) });
   $('ready').onchange = event => { lesson().listened = event.target.checked; save(); toast(event.target.checked ? 'Listening marked complete.' : 'Listening mark removed.'); };
-  $('saveUnit').onclick = () => { Object.assign(lesson(), { listened:true, done:true, notes:$('notes').value }); save(); render(); toast('Unit progress saved.'); };
+  $('saveUnit').onclick = () => { Object.assign(lesson(), { listened:true, done:true }); save(); render(); toast('Unit progress saved.'); };
   $('export').onclick = () => { const blob = new Blob([JSON.stringify({ format:'podlingora-progress-v3', podcastId, progress, collection }, null, 2)], { type:'application/json' }); const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `podlingora-${podcastId}-progress.json`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 1000); };
   $('ttsRate').oninput = event => { $('ttsRateLabel').textContent = `${Number(event.target.value).toFixed(2)}×`; localStorage.setItem(LEGACY_RATE_KEY, event.target.value); };
   $('voiceSelect').onchange = event => localStorage.setItem(LEGACY_VOICE_KEY, event.target.value);
@@ -548,6 +550,7 @@ async function start(refresh = false) {
   } catch (error) { if (error.name !== 'AbortError') courseStatus(`Course load failed: ${error.message}`, 'error', true); }
 }
 
+notebook = mountNotebook({ getCourse:()=>course, getUnit:()=>unit, read:index=>progress.lessons?.[index]?.notes || '', write:(index,text)=>{ ((progress.lessons ??= {})[index] ??= {}).notes = text; progressStore?.save(progress); } });
 setupControls();
 const savedRate = Number(localStorage.getItem(LEGACY_RATE_KEY)); if (savedRate >= .7 && savedRate <= 1.15) $('ttsRate').value = String(savedRate); $('ttsRateLabel').textContent = `${Number($('ttsRate').value).toFixed(2)}×`;
 loadVoices(); if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', loadVoices); syncAiAuth(); start();
