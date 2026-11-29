@@ -127,6 +127,7 @@ function bookmarkButton(kind, item) {
   const saved = isSaved(kind, item);
   const result = iconButton('star', saved ? 'Remove from My Learning Collection' : 'Save to My Learning Collection', event => toggleSaved(kind, item, event.currentTarget), 'icon-btn star');
   result.setAttribute('aria-pressed', String(saved));
+  result.dataset.bookmarkId = stableId(kind, item);
   return result;
 }
 
@@ -293,7 +294,22 @@ function renderCollection() {
     const row = node('div', 'collection-item');
     const text = node('div', 'entry-main');
     text.append(node('div', 'entry-title', entry.text), node('div', 'entry-desc', `${entry.meaning || ''} · ${entry.episodeTitle || entry.podcastId} · Unit ${Number(entry.unit) + 1}`));
-    row.append(text, speechButton(entry.text, false, `Pronounce saved item: ${entry.text}`));
+    const controls = node('div', 'entry-actions');
+    const remove = button('移除', 'outline', () => {
+      collection = collection.filter(item => item.id !== entry.id);
+      saveCollection();
+      document.querySelectorAll('[data-bookmark-id]').forEach(control => {
+        if (control.dataset.bookmarkId !== entry.id) return;
+        control.setAttribute('aria-pressed','false');
+        control.setAttribute('aria-label','Save to My Learning Collection');
+        control.title = 'Save to My Learning Collection';
+      });
+      renderCollection();
+      toast('已从收藏中移除');
+    });
+    remove.setAttribute('aria-label', `移除收藏：${entry.text}`);
+    controls.append(speechButton(entry.text, false, `Pronounce saved item: ${entry.text}`), remove);
+    row.append(text, controls);
     destination.append(row);
   }
   destination.scrollTop = top;
@@ -336,10 +352,6 @@ function renderChunks() {
   if (item.source_excerpt) {
     detail.append(node('div', 'section-label', `ORIGINAL PODCAST · PAGE ${item.source_page}`));
     detail.append(node('p', '', item.source_excerpt));
-  }
-  if (item.example) {
-    detail.append(node('div', 'section-label', 'MODEL EXAMPLE'));
-    const example = node('div', 'example-row'); example.append(node('p', '', item.example), speechButton(item.example, true, 'Read model example')); detail.append(example);
   }
   const scenarios = item.scenarios || [{ type:'daily', label:'Daily life', scene_zh:item.prompt || '', reference_answer:item.example }];
   const ownerUnit = unit, ownerChunk = selectedChunk;
