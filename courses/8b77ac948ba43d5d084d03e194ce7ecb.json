@@ -36564,6 +36564,7 @@
     "audioUrl": "https://static.listenleap.com/uploadPath/upload/2026/10/13/8a6208ce-d333-4f57-80e7-5c1314e9d8f3.mp3",
     "speechManifest": "../audio/8b77ac948ba43d5d084d03e194ce7ecb/manifest.json",
     "duration_ms": 3671575,
-    "audioTimingNote": "Existing broad Unit boundaries checked against public ListenLeap ASR topic context; not independently verified sentence clips. Closing unit extended to cover the audio ending."
+    "audioTimingNote": "Existing broad Unit boundaries checked against public ListenLeap ASR topic context; not independently verified sentence clips. Closing unit extended to cover the audio ending.",
+    "subtitlesUrl": "https://static.listenleap.com/uploadPath/upload/2026/10/13/8a6208ce-d333-4f57-80e7-5c1314e9d8f3_2109691993398579200.json"
   }
 }

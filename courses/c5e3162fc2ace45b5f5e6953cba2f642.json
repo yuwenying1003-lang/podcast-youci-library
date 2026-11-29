@@ -7,7 +7,8 @@
     "verified": "Based on the user-supplied five-page PDF and public ListenLeap ASR. News assertions are attributed to the supplied material, not independently fact-checked. ASR contains inconsistent proper names. Unit bounds are rounded ASR topic boundaries, not verified sentence clips. Examples are adapted; no human audio verification.",
     "duration_ms": 384927,
     "audioUrl": "https://static.listenleap.com/uploadPath/upload/2026/11/24/447597bb-9ef8-45e3-92ab-8d50a2365d70.mp3",
-    "speechManifest": "../audio/c5e3162fc2ace45b5f5e6953cba2f642/manifest.json"
+    "speechManifest": "../audio/c5e3162fc2ace45b5f5e6953cba2f642/manifest.json",
+    "subtitlesUrl": "https://static.listenleap.com/uploadPath/upload/2026/11/24/447597bb-9ef8-45e3-92ab-8d50a2365d70_2124917262728171520.json"
   },
   "units": [
     {

@@ -1,3 +1,4 @@
+import { mountSubtitles } from './services/subtitles.js';
 import { mountNotebook } from './services/notebook.js';
 import { LEGACY_VOICE_KEY, LEGACY_RATE_KEY } from './services/legacy-identifiers.js';
 import { practiceState, filledScenarios } from './services/chunk-practice.js?v=1';
@@ -29,6 +30,7 @@ const tts = new TtsService();
 const feedbackClient = new SpeakingFeedbackClient(AI_API_URL);
 let course;
 let notebook;
+let subtitles;
 let unit = 0;
 let tab = 'words';
 let difficulty = 'All';
@@ -483,7 +485,7 @@ function renderHeader() {
   $('progressSummary').textContent = `${complete} of ${course.units.length} units completed.`; $('progressFill').style.transform = `scaleX(${percent / 100})`; $('progressFill').parentElement.setAttribute('aria-valuenow', String(percent));
 }
 
-function render() { renderHeader(); renderBody(); renderCollection(); notebook?.refresh(); }
+function render() { renderHeader(); renderBody(); renderCollection(); notebook?.refresh(); subtitles?.refresh(); }
 
 function syncAiAuth(message = '') {
   const signedIn = feedbackClient.signedIn(); $('aiLogin').hidden = signedIn; $('aiLogout').hidden = !signedIn; $('aiAuthStatus').textContent = message || (signedIn ? 'AI Feedback ready.' : '尚未登录');
@@ -534,6 +536,7 @@ async function start(refresh = false) {
       if (!response.ok) throw new Error('课程发音文件加载失败，请刷新重试。');
       tts.setRecordings(await response.json());
     }
+    subtitles?.destroy();
     audio?.setSource(course.meta.audioUrl);
     if (audio?.player) {
       document.getElementById('nativePodcastAudio')?.remove();
@@ -559,6 +562,7 @@ async function start(refresh = false) {
     courseStatus(`✓ ${course.units.length} semantic units loaded`);
     $('courseRevision').textContent = course.meta.revision || course.meta.verified || 'not specified'; $('sourceLink').href = course.meta.sourceUrl || `https://app.listenleap.com/read?id=${encodeURIComponent(podcastId)}`;
     render();
+    subtitles = mountSubtitles({audio,url:course.meta.subtitlesUrl,getUnit:()=>course.units[unit],signal:controller.signal});
   } catch (error) { if (error.name !== 'AbortError') courseStatus(`Course load failed: ${error.message}`, 'error', true); }
 }
 
