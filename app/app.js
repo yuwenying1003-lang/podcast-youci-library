@@ -398,25 +398,26 @@ function renderChunks() {
     if (!submitted.length) { toast('请至少填写一个场景的英语句子。'); input.focus(); return; }
     check.disabled = true; scenarioSelect.disabled = true; input.disabled = true; saveSentence.disabled = true;
     result.setAttribute('aria-busy','true');
-    let completed = 0;
-    check.textContent = `Checking 0 / ${submitted.length}`;
+    check.textContent = `Checking ${submitted.length} scenarios`;
     try {
-      await Promise.all(submitted.map(async selected => {
+      const batch = await feedbackClient.check({items:submitted.map(selected => ({type:selected.type,sentence:selected.sentence,target_pattern:item.text,scenario_zh:selected.scene_zh,reference_answer:selected.reference_answer}))});
+      for (const selected of submitted) {
         const checkedAt = new Date().toISOString();
-        try {
-          const feedback = await feedbackClient.check({sentence:selected.sentence,target_pattern:item.text,scenario_zh:selected.scene_zh,reference_answer:selected.reference_answer});
+        const response = batch.results.find(result => result.type === selected.type);
+        if (response?.feedback) {
+          const feedback = response.feedback;
           state.feedbackByScenario[selected.type] = {sentence:selected.sentence,feedback,checkedAt};
           const target = ((progress.lessons ??= {})[ownerUnit] ??= {});
           const history = (target.speakingHistory ??= []);
           history.unshift({pattern:item.text,scenario:selected.type,sentence:selected.sentence,feedback,checkedAt});
           if (history.length > 50) history.length = 50;
-          $('aiAuthStatus').textContent = `今日还可检查 ${feedback.remaining} 句`;
-        } catch (error) {
-          state.feedbackByScenario[selected.type] = {sentence:selected.sentence,error:error.message,checkedAt};
-        }
-        completed++; persist(); renderFeedback();
-        check.textContent = `Checked ${completed} / ${submitted.length}`;
-      }));
+        } else state.feedbackByScenario[selected.type] = {sentence:selected.sentence,error:response?.error || 'No feedback returned.',checkedAt};
+      }
+      $('aiAuthStatus').textContent = `今日剩余 ${batch.remaining} 次检查${batch.charged ? ' · 本次扣除 1 次' : ' · 整批失败，未扣额度'}`;
+      persist(); renderFeedback();
+    } catch (error) {
+      for (const selected of submitted) state.feedbackByScenario[selected.type] = {sentence:selected.sentence,error:error.message,checkedAt:new Date().toISOString()};
+      persist(); renderFeedback();
     } finally {
       result.removeAttribute('aria-busy'); check.disabled = false; scenarioSelect.disabled = false; input.disabled = false; saveSentence.disabled = false;
       check.textContent = '✓ AI Check';

@@ -2,6 +2,7 @@ import { LEGACY_SESSION_EVENT } from '../../app/services/legacy-identifiers.js';
 import { allowedOrigins, buildPrompt, corsHeaders, feedbackSchema, isAllowedOrigin, validateFeedbackInput, validateGeminiFeedback } from './core.js';
 import { issueSession, subjectHash, verifyAccess, verifySession } from './auth.js';
 import { learningSync } from './learning-sync.js';
+import { validateBatch, checkBatch } from './feedback-batch.js';
 
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
   status,
@@ -113,11 +114,19 @@ export default {
       const rate = await env.AI_RATE_LIMITER.limit({ key: hash });
       if (!rate.success) return json({ error: '请求过于频繁，请一分钟后再试。' }, 429, cors);
       const contentLength = Number(request.headers.get('Content-Length') || 0);
-      if (contentLength > 5000) return json({ error: '请求内容过长。' }, 413, cors);
-      const input = validateFeedbackInput(await request.json());
+      if (contentLength > 30000) return json({ error: '请求内容过长。' }, 413, cors);
+      const body = await request.json();
+      const batch = body?.items !== undefined;
+      const input = batch ? validateBatch(body.items) : validateFeedbackInput(body);
       const limit = Math.max(1, Math.min(100, Number(env.DAILY_LIMIT) || 20));
       const quota = await useDailyQuota(env.DB, hash, limit);
       if (!quota.allowed) return json({ error: `今日免费额度 ${limit} 次已用完，请明天再试。`, remaining: 0 }, 429, cors);
+      if (batch) {
+        const results = await checkBatch(input, item => callGemini(item, env));
+        const refunded = results.every(result => !result.feedback);
+        if (refunded) await refundDailyQuota(env.DB, hash);
+        return json({results, charged:!refunded, remaining:quota.remaining + (refunded ? 1 : 0)},200,cors);
+      }
       let feedback;
       try { feedback = await callGemini(input, env); }
       catch (error) { await refundDailyQuota(env.DB, hash); throw error; }
